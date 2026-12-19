@@ -1,0 +1,13 @@
+{
+  "splits": 15,
+  "cg_fits": 60,
+  "bisected_group_columns": 56283,
+  "checked_decisions": {
+    "source": 52560,
+    "fold": 52560
+  },
+  "total_decisions": 105120,
+  "max_abs_group_mean_error": 2.220446049250313e-16,
+  "max_relative_normal_equation_error": 9.98509566089964e-13,
+  "max_abs_rms_error": 1.3010426069826053e-18
+}
