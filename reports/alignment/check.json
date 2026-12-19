@@ -1,0 +1,12 @@
+{
+  "splits": 15,
+  "cg_fits": 60,
+  "checked_decisions": 52560,
+  "checked_weighted_losses": 105120,
+  "max_abs_pp_error": 0.0,
+  "max_abs_raw_error": 9.08995101411847e-16,
+  "max_abs_scaled_error": 1.942890293094024e-16,
+  "max_relative_normal_equation_error": 9.937878016172787e-13,
+  "max_abs_rms_error": 1.3010426069826053e-18,
+  "min_score_margin": 3.11668030335277e-07
+}
