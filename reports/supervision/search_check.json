@@ -1,0 +1,14 @@
+{
+  "actions_checked_per_setting": 32850,
+  "settings": [
+    "shared",
+    "unit"
+  ],
+  "checked_shared_steps": 10,
+  "inner_probes": 33012,
+  "max_abs_inner_error": 2.7755575615628914e-17,
+  "checked_gradient_pairs": 10,
+  "max_abs_cosine_error": 5.551115123125783e-16,
+  "max_abs_relative_delta_error": 5.551115123125783e-16,
+  "max_abs_interaction_or_interval_error": 0.0
+}

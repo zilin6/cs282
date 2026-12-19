@@ -1,0 +1,31 @@
+{
+  "checked_outer_actions": 32850,
+  "inner_searches": 20,
+  "inner_probes": 24366,
+  "checked_calibrations": 100,
+  "max_abs_temperature_error": 0.0,
+  "max_abs_rms_error": 1.3010426069826053e-18,
+  "max_abs_inner_error": 4.7921736023859296e-17,
+  "bounds": [
+    {
+      "model": "Q",
+      "hindsight_probes": 105,
+      "max_abs_bound_or_full_error": 1.214306433183765e-17
+    },
+    {
+      "model": "F",
+      "hindsight_probes": 2129,
+      "max_abs_bound_or_full_error": 4.336808689942018e-18
+    },
+    {
+      "model": "P",
+      "hindsight_probes": 1815,
+      "max_abs_bound_or_full_error": 1.474514954580286e-17
+    },
+    {
+      "model": "K",
+      "hindsight_probes": 2001,
+      "max_abs_bound_or_full_error": 3.7730235602495554e-17
+    }
+  ]
+}
