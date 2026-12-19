@@ -1,13 +1,42 @@
 # CS282 · S4-FIFO 的配置选择与样本级代价
 
-我们研究一个问题。把一条缓存序列上 18 个候选配置的代价压缩为最优类别，再用全局矩阵估计错误代价，会损失多少能改善决策的信息？
+**全局代价矩阵把同一最优类别下的错误代价取了平均。用前 20% 的请求预测被平均掉的差异，能帮助缓存选到更好的配置吗？**
 
-研究基于 [S4-FIFO 论文](https://www.usenix.org/system/files/osdi26-xia.pdf) 和[作者发布的选参模型](https://huggingface.co/spaces/hxia7/s4fifo-api)。关注建模、损失函数与配置选择质量。
+我们用 [S4-FIFO 论文](https://www.usenix.org/system/files/osdi26-xia.pdf) 和[作者发布的选参模型](https://huggingface.co/spaces/hxia7/s4fifo-api)研究这个问题。课程主线是经验风险最小化、多分类 Logistic Regression、岭回归与正则化，以及预测误差和决策代价的关系。
 
-## 已完成的实验
+## 最新结果 · 2026-12-19
 
-- [研究计划与数学动机](docs/research_plan.md) · [各来源的样本数](docs/source_counts.csv)
-- [首轮三条路线与同模型对照](reports/initial/README.md)
-- [冻结作者模型的残差修正](reports/published/README.md)
+[五折残差分解报告](reports/cv/README.md) · [分析前的实验方案](docs/residual_cv.md) · [六组结果](reports/cv/summary.csv) · [复核方法](docs/reproduce_cv.md)
 
-历史实验代码见 [cost_information/full](cost_information/full)，已发布的汇总和图可以直接阅读。完整回放需要原始序列、作者模型及上游模拟器，仓库不包含这些文件。
+在 **3,285 条开发序列**上，完整残差修正改变了 448 个场景的选择。仅保留截距就能重现其中 368 次。把残差中真正的类内差异单独拿出来学习，18 项代价预测的均方误差下降了 1.90%，但平均 Regret 从 0.18364 升至 0.18801 个百分点，配对区间跨零。现有结果不支持把这项修正直接加到作者模型上。
+
+![开发集五折交叉验证的配对结果](reports/cv/gains.png)
+
+## 按研究顺序阅读
+
+| 阶段 | 研究问题 | 主要发现 |
+|---|---|---|
+| [建模与计划](docs/research_plan.md) | 最优类别和全局代价矩阵保留了哪些信息？ | 即使分类概率准确，类内代价差异仍可能改变最优决策。 |
+| [首轮三条学习路线](reports/initial/README.md) | 残差、代价敏感 Softmax 和完整代价回归能否改善选择？ | 三者均未超过作者发布模型。固定岭回归时，用逐样本代价代替类均值带来 3.62% 的相对改善。 |
+| [B2 · 冻结作者模型](reports/published/README.md) | 在发布的 LightGBM 和矩阵上只加残差会怎样？ | 多选中 17 次最优配置，Regret 却从 0.18846 升至 0.19828 个百分点。 |
+| [B3 · 分解残差](reports/cv/README.md) | 改选来自全局偏移，还是随样本变化的修正？ | 截距可以重现大部分改选。单独学习类内差异也未显示可靠的决策收益。 |
+
+**如何读数**　Regret 是相对同一场景下 18 个候选中最优者额外产生的未命中率，单位为百分点，越小越好。图里的收益等于对照 Regret 减去改法 Regret，正数表示改善。
+
+## 数据与比较边界
+
+论文目录中可匹配到公开二进制文件的 4,108 条序列全部参与回放，覆盖 [10 个来源](docs/source_counts.csv)。按来源在整条序列层面划分约 80% 开发、20% 测试。每条序列的两档容量始终同组。首轮和 B2 使用同一批 823 条测试序列，B3 在开发集内部做五折分析。不同数据集的结果应分开理解。
+
+作者的原始划分和发布权重的训练名单未能核实。本文把发布模型用作固定参照。原论文的对照结果、相同模型下监督信息的比较和本项目的开发集诊断各有不同的解释范围。
+
+## 组员快速复核
+
+```bash
+git clone https://github.com/zilin6/cs282.git
+cd cs282
+python3 -B experiments/verify_cv.py
+```
+
+只需 Python 标准库，即可核对 6,570 个场景的折分、六组均值、九组配对统计和截距改选重合数。若要重新拟合，参见 [B3 复跑说明](docs/reproduce_cv.md) 和[首轮、B2 复跑说明](docs/historical_runs.md)。仓库公开代码、实验方案、图表和逐场景决策摘要。原始请求、完整特征标签、作者权重与本地环境未上传。
+
+[研究代码](cost_information/full/) · [五折实验与复核脚本](experiments/) · [按提交查看进度](https://github.com/zilin6/cs282/commits/main/)
