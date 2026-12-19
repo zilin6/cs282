@@ -1,0 +1,19 @@
+scope,traces,contexts,full_changes,bias_changes,same_new_choice,bias_keeps_original,bias_picks_third,bias_only_switch
+all,3285,6570,448,403,368,70,10,25
+fold_1,657,1314,110,100,94,14,2,4
+fold_2,657,1314,76,70,61,12,3,6
+fold_3,657,1314,70,59,54,13,3,2
+fold_4,657,1314,99,88,79,20,0,9
+fold_5,657,1314,93,86,80,11,2,4
+ratio_0.001,3285,3285,155,159,147,7,1,11
+ratio_0.1,3285,3285,293,244,221,63,9,14
+source_Alibaba,442,884,112,101,93,18,1,7
+source_CloudPhysics,83,166,15,13,13,2,0,0
+source_MSR,11,22,0,0,0,0,0,0
+source_Meta CDN,2,4,2,2,1,0,1,0
+source_Meta KV,4,8,1,1,1,0,0,0
+source_Meta Storage,4,8,0,0,0,0,0,0
+source_Tencent CBS,2696,5392,309,276,252,49,8,16
+source_Tencent Photo,1,2,0,0,0,0,0,0
+source_Twitter,40,80,9,10,8,1,0,2
+source_Wikimedia CDN,2,4,0,0,0,0,0,0

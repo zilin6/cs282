@@ -1,0 +1,18 @@
+{
+  "bootstrap": 10000,
+  "contexts": 6570,
+  "files": {
+    "contrasts.csv": "dc8bba56486dbd4ba541826b17778e2d864271908bf6c49f3ec85dc84cec3210",
+    "folds.csv": "00d1246ac85e9c10617085a4bf3cc81e7f4beb6577e16f4fd23246b58f33431b",
+    "oof.csv": "ab7835abb2e0e308a71fa147ceaf546533afc9c68039bffa5ee3c7640202ec3c",
+    "overlap.csv": "ae776105bc580edcf8c28c87edc7f3e63e464c8cf14e39c43928cac5000287b8",
+    "summary.csv": "f8eec9c02f7a23211abe5ed9eb4fe8b5cf1888c1911180415d0814767a0ffa0d"
+  },
+  "folds": 5,
+  "input_sha256": "4962187c192f86e417edb6b8f4e53a21d120969a5748dbdbae1b0588fe0a7323",
+  "numpy": "2.4.6",
+  "regularization": 100.0,
+  "script_sha256": "e99153129efd60c85c476677f85614242a50bd29b87b5dca69e6bdfd46c050bd",
+  "seed": 282,
+  "traces": 3285
+}
