@@ -1,0 +1,14 @@
+{
+  "training_sets": 15,
+  "dense_factorizations": 30,
+  "checked_decisions": {
+    "B12_fold": 45990,
+    "B9_unit": 19710,
+    "B10_unit": 32850,
+    "B12_source": 45990,
+    "B11_unit": 32850
+  },
+  "max_abs_centered_matrix_error": 7.771561172376096e-16,
+  "max_relative_normal_equation_error": 1.4180167273274873e-15,
+  "max_abs_rms_error": 2.905661822261152e-17
+}
