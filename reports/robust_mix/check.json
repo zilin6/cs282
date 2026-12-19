@@ -1,0 +1,33 @@
+{
+  "dense_factorizations": 175,
+  "endpoint_fits": 350,
+  "smallest_training_set": 64,
+  "largest_training_set": 3284,
+  "max_relative_normal_equation_error": 1.7183653996691563e-15,
+  "max_abs_rms_error": 3.3393426912553537e-17,
+  "checked_decisions": {
+    "B17": 52560,
+    "B17_stress": 473040,
+    "B16": 413910
+  },
+  "sparse_rows": {
+    "B17_stress": 2824,
+    "B16": 2824
+  },
+  "main": {
+    "inner_searches": 10,
+    "objectives": 30,
+    "all_pair_probes": 7634,
+    "fallback_splits": 0,
+    "max_objective_error": 5.204170427930421e-18,
+    "max_cutoff_displacement": 0.0
+  },
+  "stress": {
+    "inner_searches": 45,
+    "objectives": 135,
+    "all_pair_probes": 31001,
+    "fallback_splits": 4,
+    "max_objective_error": 1.734723475976807e-17,
+    "max_cutoff_displacement": 0.0
+  }
+}
