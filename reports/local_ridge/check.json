@@ -1,0 +1,16 @@
+{
+  "unique_training_sets": 15,
+  "ridge_fits": 45,
+  "inner_searches": 35,
+  "all_pair_probes": 31279,
+  "checked_decisions": {
+    "shared": 26280,
+    "individual": 45990,
+    "unit": 26280
+  },
+  "max_relative_normal_equation_error": 9.905043062356301e-16,
+  "max_abs_rms_error": 1.3010426069826053e-18,
+  "max_abs_inner_optimum_error": 4.7921736023859296e-17,
+  "max_inner_cutoff_displacement": 0.0,
+  "max_relative_penalty_error": 2.220446049250313e-16
+}
