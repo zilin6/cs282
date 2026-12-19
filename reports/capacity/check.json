@@ -1,0 +1,13 @@
+{
+  "settings": [
+    "shared",
+    "unit"
+  ],
+  "actions_checked_per_setting": 45990,
+  "old_actions_checked_per_setting": 32850,
+  "shared_steps_used": 10,
+  "reconstructed_directions": 30,
+  "checked_variation_rows": 10,
+  "max_abs_sse_error": 1.3096723705530167e-09,
+  "max_scaled_sse_error": 9.058749569181927e-15
+}

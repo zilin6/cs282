@@ -1,4 +1,4 @@
-"""Verify B6/B7 point estimates and decisions using only public development tables."""
+"""Verify B6/B7/B8 point estimates and decisions using only public development tables."""
 from collections import defaultdict
 import math
 
@@ -183,7 +183,59 @@ def consensus(reference):
     for row in summary:
         for k, value in retention(groups[row['scope']], rates).items():
             same(row[k], value)
+    prob = 1.
+    for r in summary:
+        if r['scope'] != 'all':
+            k = int(float(r['F_severe']))
+            prob *= math.comb(int(r['G_changes']), k)/math.comb(int(r['F_changes']), k)
+    print(f'Probability of retaining all severe harms by random retention: {prob:.6f}')
     print('B7 verified unanimity, matched margin ranking and random retention expectations')
+
+
+def capacity():
+    folder = ROOT / 'capacity'
+    for mode in ('', 'unit'):
+        previous = read(ROOT/'supervision'/mode/'oof.csv')
+        decisions(folder/mode, 'ACBFKLP', 'CB BF CF KL LP KP AB AL', previous, 'CFKP')
+    stats = read(folder/'variation.csv')
+    selection = {(r['fold'], r['pair']): r['alpha'] for r in read(ROOT/'supervision/selection.csv')}
+    counts = [0]*18
+    for r in read(folder/'oof.csv'):
+        counts[int(r['A_action'])] += 1
+    for unit, pair in [('FIFO', 'CF'), ('pp', 'KP')]:
+        rows = [r for r in stats if r['unit'] == unit]
+        require(sorted(r['fold'] for r in rows) == list('12345'), 'unexpected split')
+        loc = [r for r in read(folder/'local.csv') if r['unit'] == unit]
+        for r in rows:
+            same(r['alpha'], selection[r['fold'], pair])
+            same(r['train_class_sse'], float(r['train_between_sse'])+float(r['train_cell_sse']))
+            full = next(x for x in loc if x['scope'] == 'fold_'+r['fold'] and x['metric'] == 'all_actions')
+            for k in ('class_sse', 'cell_sse'):
+                same(full[k], r['held_'+k])
+        for r in loc:
+            same(r['reduction'], 1-float(r['cell_sse'])/float(r['class_sse']))
+        by_action = [r for r in read(folder/'actions.csv') if r['unit'] == unit]
+        require(sorted(int(r['action']) for r in by_action) == list(range(18)), 'actions missing')
+        same(sum(int(r['top_two_count']) for r in by_action), 13140)
+        delta = math.fsum(float(r['decrease']) for r in by_action)
+        for r in by_action:
+            same(r['A_count'], counts[int(r['action'])])
+            require(int(r['top_two_count']) >= int(r['A_count']), 'top two mismatch')
+            same(r['decrease'], float(r['class_sse'])-float(r['cell_sse']))
+            same(r['share'], float(r['decrease'])/delta)
+        for metric in ('all_actions', 'closest_two', 'softmax'):
+            pieces = [r for r in loc if r['metric'] == metric and r['scope'] != 'all']
+            whole = next(r for r in loc if r['metric'] == metric and r['scope'] == 'all')
+            require(len(pieces) == 5, 'missing local errors')
+            for k in ('class_sse', 'cell_sse'):
+                same(whole[k], math.fsum(float(r[k]) for r in pieces))
+                if metric == 'all_actions':
+                    same(whole[k], math.fsum(float(r[k]) for r in by_action))
+            print(unit, metric, f"{100*float(whole['reduction']):.4f}%")
+    for r in read(folder/'example.csv'):
+        n, m = int(r['small_n']), int(r['large_n'])
+        same(r['pooled_pp'], (n*float(r['small_pp'])+m*float(r['large_pp']))/(n+m))
+    print('B8 verified both step settings, variance decomposition and local error aggregates')
 
 
 def main():
@@ -195,6 +247,7 @@ def main():
                 (a['ratio'], b['ratio']) == ('0.001', '0.1'), 'unpaired B5 reference')
     weighting(reference)
     consensus(reference)
+    capacity()
 
 
 if __name__ == '__main__':
