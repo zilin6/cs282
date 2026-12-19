@@ -1,0 +1,21 @@
+{
+  "gates": {
+    "G": {
+      "disagreements": 205,
+      "adopted": 43
+    },
+    "K": {
+      "disagreements": 217,
+      "adopted": 46
+    }
+  },
+  "checked_margins": 3798,
+  "max_abs_margin_error": 3.0548480411951573e-15,
+  "min_distance_to_gate_boundary": 2.2888112647875825e-07,
+  "dense_factorizations": 55,
+  "single_exclusions": 10,
+  "double_exclusions": 45,
+  "checked_decisions": 52560,
+  "max_relative_normal_equation_error": 1.6932950346081657e-15,
+  "max_abs_rms_error": 2.47198095326695e-17
+}
