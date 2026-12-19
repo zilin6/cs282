@@ -1,0 +1,9 @@
+{
+  "baseline_matches": 1646,
+  "contexts": 1646,
+  "loo_gain_max": -0.00526048154891695,
+  "loo_gain_min": -0.011120422217328257,
+  "paired_traces": 823,
+  "raw_choices": 3292,
+  "scored": "b1d871c9e824a4c17ee4aa34e070d6218c1f043bc5c84ea24c4422a204e2e7ae"
+}

@@ -1,0 +1,11 @@
+source,n,development,train,internal_val,test
+Alibaba,552,442,398,44,110
+CloudPhysics,104,83,75,8,21
+MSR,14,11,10,1,3
+Meta CDN,3,2,2,0,1
+Meta KV,5,4,4,0,1
+Meta Storage,5,4,4,0,1
+Tencent CBS,3370,2696,2426,270,674
+Tencent Photo,2,1,1,0,1
+Twitter,50,40,36,4,10
+Wikimedia CDN,3,2,2,0,1

@@ -1,0 +1,33 @@
+{
+  "bootstrap": 10000,
+  "code": {
+    "PUBLISHED_RESIDUAL.md": "6516636bcb40db5fac42dd6ae9190285d474c4015fed25dee6f627880d13cf45",
+    "published_residual.py": "b4eccf0f3c90c648a6a30784a4e92c8409ba7dc57ca675025608c330889678e3",
+    "residual.py": "700d5b6dfcea40eeaa676cae26d5bfacdd68e2aad5b1c69887ee6521d777ef4d",
+    "sequence.py": "de3e5bf3111d2c7de59328cd418abb19aa1995edc099d491080c48bcc551d383",
+    "train.py": "43d37f28898eda435ff87959976a4c856fe112f5ed8f94b591a5bff303b758c0"
+  },
+  "dev": "3f543fc5401117e692d88c13cfb72a8c05a3bacccfea70b72845318dff6a1671",
+  "files": {
+    "intercept.csv": "5319b92e28d6e3285786980723d607121860dbedfbbeea58ca58dc52dfe47061",
+    "locked.npz": "5c215f73580f9d9d55a5896bec479d762773365b0b7e2b03fe18ad1b955b99a6",
+    "tuning.csv": "cdd0df7d55d2cb454c6800b6a0d5d455a97ce55d7f1f791b0fa91c7cc664480f",
+    "validation_parity.csv": "16db59f861fd1c0e02735a5aec17ae131a6fe0a216dc07eef0cd6ae721e454b8"
+  },
+  "frozen": "2026-12-19T19:41:58",
+  "refit_matrix": false,
+  "refit_traces": 3285,
+  "release": {
+    "upstream/hf-s4fifo/cost_matrix.npy": "73b7e9b16ec77e4de4e72718b98fb1cdc819da5442de8a362f6479d28a8a3644",
+    "upstream/hf-s4fifo/model_metadata.json": "50525f1487805881e449ea0dd5e79e917d49f60bf7ebf50c21b8d5fb8f39815d",
+    "upstream/hf-s4fifo/models/ensemble_models.joblib": "73bc403ead3e52a4462a2ff1732ec93f3ecd064e8b4a7e99c11089fdd568e8ed",
+    "upstream/hf-s4fifo/predictor.py": "4b5a535a69e37d1ecee9e132201a3402af8f1a65749bd74a580e262abd2902d0"
+  },
+  "retrain_trees": false,
+  "seed": 282,
+  "selected_lambda": 100.0,
+  "start_data": "911b7e5ae6cf53671629e20fdb56a9821025c2a0cc7984452ae8830b9e58c0a1",
+  "target": "center(C - L[:,Y].T)",
+  "train_traces": 2958,
+  "validation_traces": 327
+}

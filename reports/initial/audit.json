@@ -1,0 +1,10 @@
+{
+  "score_manifest": "b06ffd0fe5feb3a6484fd128142e2d8806990ccb3f06a78a494f3a7b72d6bc68",
+  "traces": 823,
+  "contexts": 1646,
+  "models": 15,
+  "choices": 24690,
+  "contrasts": 612,
+  "exclusions": {},
+  "ties_in_scenario": 3
+}

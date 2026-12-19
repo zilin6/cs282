@@ -15,7 +15,6 @@
 !/scripts/
 /scripts/*
 !/scripts/model-requirements.txt
-!/patches/
 **/__pycache__/
 *.py[cod]
 *.log
@@ -31,3 +30,26 @@
 *.key
 *.pem
 .DS_Store
+# Historical drafts contain host-specific paths and are kept on the research host.
+/cost_information/full/TRAIN.md
+/cost_information/full/PUBLISHED_RESIDUAL.md
+/cost_information/full/*.sha256
+/cost_information/full/test_train.py
+/cost_information/full/test_pipeline.py
+/cost_information/full/recover_ranges.py
+/cost_information/full/balanced_transfer.py
+/cost_information/full/curl_ranges.py
+/cost_information/full/run_*.sh
+/cost_information/full/process*.py
+/cost_information/full/fetch*.py
+/cost_information/full/catalog.py
+/cost_information/full/ordered.py
+/cost_information/full/audit_split.py
+/cost_information/full/check_replay.py
+/cost_information/full/recheck_extremes.py
+/cost_information/full/assemble.py
+/cost_information/full/stratify.py
+/cost_information/full/build*.sh
+!/cost_information/full/build.sh
+/cost_information/full/count.cpp
+/patches/
