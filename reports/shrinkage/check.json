@@ -1,0 +1,16 @@
+{
+  "outer_sources": 10,
+  "excluded_pairs": 45,
+  "dense_factorizations": 55,
+  "endpoint_fits": 110,
+  "min_train_traces": 147,
+  "max_train_traces": 3284,
+  "checked_decisions": 39420,
+  "inner_searches": 10,
+  "all_pair_probes": 7634,
+  "inner_changed_endpoints": 1890,
+  "max_inner_risk_error": 5.551115123125783e-17,
+  "max_cutoff_displacement": 0.0,
+  "max_relative_normal_equation_error": 1.6932950346081657e-15,
+  "max_abs_rms_error": 2.47198095326695e-17
+}
