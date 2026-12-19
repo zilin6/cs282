@@ -6,15 +6,16 @@
 
 ## 最新结果 · 2026-12-19
 
-[训练量和来源构成](reports/size_shift/README.md) · [两种监督的混合](reports/shrinkage/README.md) · [改变训练来源](reports/source_stability/README.md) · [两种评价口径](reports/robust_mix/README.md) · [复跑与验证](docs/reproduce_transfer.md)
+[稳定性筛选](reports/selective/README.md) · [样本与代价配对](reports/alignment/README.md) · [保留作者矩阵的组均值](reports/recenter/README.md) · [约束投影](reports/projection/README.md) · [复跑说明](docs/reproduce_pairing.md)
 
-**给出每个场景的完整代价，能让 S4-FIFO 在新来源上选得更好吗？** 目前的答案取决于怎样给来源分配权重。按序列平均时，Tencent CBS 占约 82%。若先算每个来源的均值，再对十个来源取平均，它只占 10%。
+**模型能用到被全局均值掩盖的样本差异，但尚未证明这部分信息可以稳定改善配置选择。** 本轮把两个问题分开检验。
 
-基线 A 直接使用作者发布的 LightGBM 和全局代价矩阵。我们在 A 的风险评分上加一层[局部加权线性修正](docs/local_ridge.md)。V 训练时只给最优配置编号，再查询作者矩阵。W 训练时给出 18 项实际代价。轮流留出整个来源时，按序列平均，V 比 W 收益更高。按来源平均，V 比作者模型多损失 0.006649 个百分点，W 则少损失 0.001615 个百分点。
+1. **前缀特征与实际代价的对应关系有价值吗？** 在同一来源、两档容量各自最优编号相同的序列之间，交换成对的训练代价向量。最优编号和组内代价分布都不变。相对 200 次打乱的平均结果，真实配对在两种划分下都降低了加权回归误差。按实际选择计算，整来源留出时平均改善 0.001861 个百分点，来源内五折则恶化 0.000486 个百分点，后者的区间跨零。
+2. **保留作者矩阵，只补回组内偏差，可以进一步改善吗？** 直接使用发布的 LightGBM 和全局矩阵得到基线 A。我们在 A 上训练同一层[加权岭回归修正](docs/local_ridge.md)，V 只用最优编号查询矩阵，X 在矩阵列上加回样本偏差，Z 进一步确保原最优配置仍是最优之一。整来源留出时，四者的平均 Regret 依次为 0.183640、0.178758、0.178566、0.178793 个百分点。X、Z 相对 V 的增益区间都跨零。
 
-随后只用训练来源选择两种修正的混合比例，让两种口径中较小的收益尽可能大。按序列平均，原模型的 Regret 为 0.183640 个百分点，加入混合修正后降到 0.177508 个百分点。按来源平均也改善了 0.002241 个百分点。但每轮再去掉一个训练来源、重拟合修正层后，按来源平均变为恶化 0.000318 个百分点。**现有证据还不足以说明完整代价或混合规则能稳定改善跨来源选择。** 这些结果来自 3,285 条开发序列。只有新增修正层实行了来源隔离，作者权重的训练名单未知。
+以上均为按序列平均的开发结果，共 3,285 条完整序列。Tencent CBS 占约 82%。若让 10 个来源各占 10%，整来源留出时 V、X、Z 均落后于 A，详见[评价口径与训练来源](reports/robust_mix/README.md)和[本轮对照](reports/projection/README.md)。只有新修正层实行来源隔离，作者权重的训练名单未知。
 
-![两种评价方式下的配置选择收益及其对训练来源的敏感性](reports/robust_mix/transfer.png)
+![真实配对的价值及相对只用最优编号修正的增益](reports/projection/pairing.png)
 
 ## 按研究顺序阅读
 
@@ -39,12 +40,16 @@
 | [B15 · 混合两种修正](reports/shrinkage/README.md) | 将完整代价修正向作者矩阵方案收缩是否有用？ | 固定各一半优于完整监督，未稳定超过矩阵方案。允许连续比例只比二选一多改善 0.000097 个百分点。 |
 | [B16 · 重新拟合](reports/source_stability/README.md) | 再删一个训练来源，收益能保留吗？ | 按序列平均仍优于作者模型，连续混合相对简单方案的增益区间跨零。 |
 | [B17 · 两种评价口径](reports/robust_mix/README.md) | 选比例时兼顾序列和来源，能否同时改善？ | 主实验两边均改善。改变训练来源并重新拟合后，来源等权收益略为负。 |
+| [B18 · 稳定性筛选](reports/selective/README.md) | 九个训练子集都同意时采用完整监督，能选中更合适的场景吗？ | 205 次分歧接受 43 次，未能超过同来源等采用量的随机选择。 |
+| [B19 · 同组内打乱](reports/alignment/README.md) | 保持最优类别和代价分布，样本与代价正确配对有何价值？ | 两种划分下回归误差均下降，按序列平均的决策收益只在整来源留出时为正。 |
+| [B20 · 分离组内偏差](reports/recenter/README.md) | 只给作者矩阵加回组内偏差，有额外收益吗？ | 整来源留出相对矩阵修正改善 0.000192 个百分点，区间跨零。部分目标改变了原最优配置。 |
+| [B21 · 约束最小二乘](reports/projection/README.md) | 保留原最优配置和组均值后呢？ | 消除了最优配置与目标之间的矛盾，未观察到稳定的额外选择收益。 |
 
 **如何读数**　Regret 是相对同一场景下 18 个候选中最优者额外产生的未命中率，单位为百分点，越小越好。图里的收益等于对照 Regret 减去改法 Regret，正数表示改善。
 
 ## 数据与比较边界
 
-论文目录中可匹配到公开二进制文件的 4,108 条序列全部参与回放，覆盖 [10 个来源](docs/source_counts.csv)。按来源在整条序列层面划分约 80% 开发、20% 测试。每条序列的两档容量始终同组。首轮和 B2 使用同一批 823 条测试序列，B3 在开发集内部做五折分析，B4 至 B10 沿用相同外折，比较内层选出的强度和固定强度。B11 至 B13 增加整来源留出验证。B14 至 B17 继续在开发集内控制训练规模、做嵌套来源验证并考察重拟合的影响。不同数据集的结果应分开理解。
+论文目录中可匹配到公开二进制文件的 4,108 条序列全部参与回放，覆盖 [10 个来源](docs/source_counts.csv)。按来源在整条序列层面划分约 80% 开发、20% 测试。每条序列的两档容量始终同组。首轮和 B2 使用同一批 823 条测试序列，B3 在开发集内部做五折分析，B4 至 B10 沿用相同外折，比较内层选出的强度和固定强度。B11 至 B13 增加整来源留出验证。B14 至 B17 继续在开发集内控制训练规模、做嵌套来源验证并考察重拟合的影响。B18 至 B21 在原开发集内检查分歧筛选、打乱配对和训练目标约束。不同数据集的结果应分开理解。
 
 作者的原始划分和发布权重的训练名单未能核实。本文把发布模型用作固定参照。原论文的对照结果、相同模型下监督信息的比较和本项目的开发集诊断各有不同的解释范围。
 
@@ -61,8 +66,12 @@ python3 -B experiments/verify_size_shift.py
 python3 -B experiments/verify_shrinkage.py
 python3 -B experiments/verify_stability.py
 python3 -B experiments/verify_robust.py
+python3 -B experiments/verify_selective.py
+python3 -B experiments/verify_alignment.py
+python3 -B experiments/verify_recenter.py
+python3 -B experiments/verify_projection.py
 ```
 
-只需 Python 标准库，即可核对 6,570 个场景的折分、各组决策均值、配对统计和改选重合数。若要重新拟合，参见 [B14 至 B17 复跑说明](docs/reproduce_transfer.md)、[B9 至 B13 复跑说明](docs/reproduce_weighted.md)、[B6 至 B8 复跑说明](docs/reproduce_followups.md)、[B4 与 B5 复跑说明](docs/reproduce_decisions.md)、 [B3 复跑说明](docs/reproduce_cv.md) 和[首轮、B2 复跑说明](docs/historical_runs.md)。仓库公开代码、实验方案、图表和逐场景决策摘要。原始请求、完整特征标签、作者权重与本地环境未上传。
+只需 Python 标准库，即可核对 6,570 个场景的折分、各组决策均值、配对统计和改选重合数。若要重新拟合，参见 [B18 至 B21 复跑说明](docs/reproduce_pairing.md)、[B14 至 B17 复跑说明](docs/reproduce_transfer.md)、[B9 至 B13 复跑说明](docs/reproduce_weighted.md)、[B6 至 B8 复跑说明](docs/reproduce_followups.md)、[B4 与 B5 复跑说明](docs/reproduce_decisions.md)、 [B3 复跑说明](docs/reproduce_cv.md) 和[首轮、B2 复跑说明](docs/historical_runs.md)。仓库公开代码、实验方案、图表和逐场景决策摘要。原始请求、完整特征标签、作者权重与本地环境未上传。
 
 [研究代码](cost_information/full/) · [五折实验与复核脚本](experiments/) · [按提交查看进度](https://github.com/zilin6/cs282/commits/main/)
