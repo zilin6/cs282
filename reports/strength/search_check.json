@@ -1,0 +1,45 @@
+{
+  "inner_folds": [
+    {
+      "fold": 1,
+      "changed_endpoints": 91,
+      "all_pair_probes": 545,
+      "F_abs_optimality_gap": 0.0,
+      "P_abs_optimality_gap": 0.0
+    },
+    {
+      "fold": 2,
+      "changed_endpoints": 86,
+      "all_pair_probes": 733,
+      "F_abs_optimality_gap": 8.673617379884035e-19,
+      "P_abs_optimality_gap": 0.0
+    },
+    {
+      "fold": 3,
+      "changed_endpoints": 92,
+      "all_pair_probes": 519,
+      "F_abs_optimality_gap": 0.0,
+      "P_abs_optimality_gap": 2.7755575615628914e-17
+    },
+    {
+      "fold": 4,
+      "changed_endpoints": 92,
+      "all_pair_probes": 779,
+      "F_abs_optimality_gap": 0.0,
+      "P_abs_optimality_gap": 0.0
+    },
+    {
+      "fold": 5,
+      "changed_endpoints": 94,
+      "all_pair_probes": 561,
+      "F_abs_optimality_gap": 0.0,
+      "P_abs_optimality_gap": 2.7755575615628914e-17
+    }
+  ],
+  "max_abs_inner_gap": 2.7755575615628914e-17,
+  "checked_outer_actions": 32850,
+  "hindsight_probes": 647,
+  "pooled_gain_pp": 0.0009277526640760481,
+  "personalized_gain_pp": 0.0016918789884880145,
+  "max_abs_hindsight_error": 5.551115123125783e-17
+}
