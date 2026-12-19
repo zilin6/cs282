@@ -1,0 +1,13 @@
+{
+  "source_fold_blocks": 38,
+  "verified_masks": 3800,
+  "max_abs_tau_error": 0.0,
+  "dense_factorizations": 533,
+  "checked_endpoint_fits": 1066,
+  "first_repeat_decisions": 13140,
+  "all_repeats_cbs_decisions": 1078400,
+  "distinct_checked_decisions": 1080756,
+  "max_abs_repeat_gain_error": 4.163336342344337e-17,
+  "max_relative_normal_equation_error": 1.769309471536787e-15,
+  "max_abs_rms_error": 3.686287386450715e-17
+}
