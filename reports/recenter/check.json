@@ -1,0 +1,14 @@
+{
+  "splits": 15,
+  "cg_fits": 90,
+  "checked_decisions": {
+    "source": 65700,
+    "fold": 65700
+  },
+  "total_decisions": 131400,
+  "max_relative_normal_equation_error": 9.937878016172787e-13,
+  "max_abs_rms_error": 1.3010426069826053e-18,
+  "max_abs_coefficient_identity_error": 2.125469938940583e-14,
+  "max_abs_raw_identity_error": 2.5356019367483995e-14,
+  "max_abs_shared_identity_error": 3.5207297147121785e-15
+}
