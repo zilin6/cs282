@@ -38,7 +38,7 @@ def main():
     dst=out/'development_inputs.npz'
     np.savez_compressed(dst,trace_id=ids,source=[z['source'] for z in rows],
                         ratio=[z['ratio'] for z in rows],x=x,risk=risk,c=c,d=target,pp=pp)
-    print('Private derived input',dst.name,t.digest(dst))
+    print('Development input',dst.name,t.digest(dst))
 
 
 if __name__=='__main__':

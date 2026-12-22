@@ -15,9 +15,9 @@ python -B cost_information/full/test_residual.py
 python -B cost_information/full/test_sequence.py
 ```
 
-## 已有私下准备的输入时如何复跑
+## 使用历史回放数据重跑首轮和 B2
 
-以下操作仅在独立的新克隆中进行。Git 未收录历史实验的全量特征与标签、运行目录、作者权重、原始请求流和上游模拟器。仓库里的汇总表不能代替训练输入。组员已有派生数据时可以跳过原始回放。
+[开发集归档](../development_inputs.npz)覆盖后续开发集实验，不含这两轮评估用的 823 条早期测试序列。以下操作仅在独立的新克隆中进行。Git 未收录历史实验的全量特征与标签、运行目录、作者权重、原始请求流和上游模拟器。仓库里的汇总表不能代替训练输入。组员已有派生数据时可以跳过原始回放。
 
 1. 用 `python -m pip install -r scripts/model-requirements.txt` 安装推理依赖。从[固定版本的作者模型](https://huggingface.co/spaces/hxia7/s4fifo-api/tree/2767c416e2aa6816bc43d28fdb65aa768bbb1110)取得 `models/ensemble_models.joblib`、`cost_matrix.npy`、`model_metadata.json`、`predictor.py`，保留相对路径放在 `upstream/hf-s4fifo/` 下。加载前执行 `head -n 4 references/model.sha256 | sha256sum -c -` 校验。第五项仅供 C 端使用。
 2. 在 `results/cost_information/full/` 下备好同批次的 `assembled.json`、`development.csv`、`dataset.csv`、`final_counts.csv`、`final_split.csv` 和 `trace_audit.csv`。首轮的 `sequence.py` 会逐个核对清单中文件的哈希。

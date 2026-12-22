@@ -16,13 +16,14 @@ python3 -B experiments/verify_projection.py
 - [B20](../reports/recenter/README.md) 和 [B21](../reports/projection/README.md) 的 `oof.csv` 保留各固定方法、首尾两次打乱的动作、相应实际代价以及 200 次打乱的平均代价。`draws.csv` 按次报告收益，`mc.csv` 给出模拟均值标准误。两段程序交叉核对锚点、来源均值、实际改选与严重误改、置换均值及交互项。B20 的 D、E、F 只代表共用 V 缩放的 B、W、X。
 - `source` 表示十次整来源留出，`fold` 表示来源内五折。收益是前一方法的 Regret 减后一方法的 Regret，单位为未命中率百分点。回归误差 `raw`、`scaled` 分别为校准前后的 FIFO 归一化加权平方误差。公开表不提供完整特征、全配置真实代价或全部打乱的逐行预测，不能单独用来重训或核实全部区间。
 
-## 用组内开发输入复跑
+## 从开发集归档完整复跑
 
 需要 [B3 的固定派生输入](reproduce_cv.md) 和 [B12 的原始矩阵](reproduce_weighted.md)，不读取原请求流、测试划分或作者的 LightGBM 权重文件。使用组内验证过的 NumPy 2.4.6 和 SciPy 1.18.1。每个并行任务一次求解多个右端，内存有限时建议减小 `--jobs`。下列命令在新目录写结果，脚本会对照 Git 中的前轮记录。目录已存在且非空时改用新的输出路径。
 
 ```bash
 set -e
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -B scripts/prepare_inputs.py
 input=development_inputs.npz
 matrix=upstream/hf-s4fifo/cost_matrix.npy
 out=results/recheck_pairing

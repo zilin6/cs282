@@ -15,6 +15,7 @@
 !/scripts/
 /scripts/*
 !/scripts/model-requirements.txt
+!/scripts/prepare_inputs.py
 **/__pycache__/
 *.py[cod]
 *.log
@@ -23,6 +24,8 @@
 *.joblib
 *.pkl
 *.npz
+# Only the frozen, development-only archive is shared.
+!/development_inputs.npz
 *.zip
 *.bundle
 *.zst

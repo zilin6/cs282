@@ -15,13 +15,14 @@ B14 的 `paired.csv` 保留每个场景在重复训练中选过的动作、频�
 
 公开脚本检查基线、选择结果、动作及已发表代价的一致性、训练规模、配对分解、汇总与稀疏表。B17 主实验也可以用已发表的 3,874 个候选复核选择规则。公开表不足以重新拟合或独立还原所有内层预测、重训候选与重抽区间。
 
-## 用组内派生输入完整复跑
+## 从开发集归档完整复跑
 
 使用 [B3 开发输入](reproduce_cv.md) 和 [B12 的固定版本矩阵](reproduce_weighted.md)。原始请求流、测试序列与 LightGBM 模型文件均不需要。程序只接受校验匹配的派生输入和矩阵。建议沿用 NumPy 2.4.6 和 SciPy 1.18.1。各脚本在新目录写结果，并用 Git 中对应前轮的记录校验锚点。`--jobs` 控制并行度，可根据可用核心和内存降低。
 
 ```bash
 set -e
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -B scripts/prepare_inputs.py
 input=development_inputs.npz
 matrix=upstream/hf-s4fifo/cost_matrix.npy
 out=results/recheck_transfer

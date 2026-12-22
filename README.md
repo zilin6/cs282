@@ -53,6 +53,21 @@
 
 作者的原始划分和发布权重的训练名单未能核实。本文把发布模型用作固定参照。原论文的对照结果、相同模型下监督信息的比较和本项目的开发集诊断各有不同的解释范围。
 
+## 从新克隆重跑开发集实验
+
+仓库根目录的 [development_inputs.npz](development_inputs.npz) 包含 3,285 条开发序列、两档容量，共 6,570 个场景。[字段说明](docs/reproduce_cv.md)解释前缀特征、真实代价和作者模型的冻结评分。B3 至 B11 及 B19 可以直接使用该文件。B12 至 B18、B20 和 B21 还要用作者的 18 × 18 代价矩阵。
+
+下面以汇报中的矩阵对照实验 B12 为例。在仓库根目录和独立的 Python 环境运行。项目复跑使用 Python 3.14。准备脚本先核对开发集，再从作者的固定版本下载 2,720 字节的矩阵并核对 SHA-256。已有矩阵时只做本地校验。无需运行 LightGBM。
+
+```bash
+python3 -m pip install numpy==2.4.6 scipy==1.18.1
+python3 -B scripts/prepare_inputs.py
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -B experiments/matrix_control.py development_inputs.npz --matrix upstream/hf-s4fifo/cost_matrix.npy --out results/recheck_b12 --jobs 4
+```
+
+将新生成的 `results/recheck_b12/source/effects.csv` 和[仓库里的整来源留出结果](reports/matrix_control/source/effects.csv)对照。再次运行请指定新的输出目录。离线准备步骤见[矩阵说明](docs/reproduce_weighted.md)。
+
 ## 组员快速复核
 
 ```bash
@@ -72,6 +87,6 @@ python3 -B experiments/verify_recenter.py
 python3 -B experiments/verify_projection.py
 ```
 
-只需 Python 标准库，即可核对 6,570 个场景的折分、各组决策均值、配对统计和改选重合数。若要重新拟合，参见 [B18 至 B21 复跑说明](docs/reproduce_pairing.md)、[B14 至 B17 复跑说明](docs/reproduce_transfer.md)、[B9 至 B13 复跑说明](docs/reproduce_weighted.md)、[B6 至 B8 复跑说明](docs/reproduce_followups.md)、[B4 与 B5 复跑说明](docs/reproduce_decisions.md)、 [B3 复跑说明](docs/reproduce_cv.md) 和[首轮、B2 复跑说明](docs/historical_runs.md)。仓库公开代码、实验方案、图表和逐场景决策摘要。原始请求、完整特征标签、作者权重与本地环境未上传。
+只需 Python 标准库，即可核对 6,570 个场景的折分、各组决策均值、配对统计和改选重合数。若要重新拟合，参见 [B18 至 B21 复跑说明](docs/reproduce_pairing.md)、[B14 至 B17 复跑说明](docs/reproduce_transfer.md)、[B9 至 B13 复跑说明](docs/reproduce_weighted.md)、[B6 至 B8 复跑说明](docs/reproduce_followups.md)、[B4 与 B5 复跑说明](docs/reproduce_decisions.md)、 [B3 复跑说明](docs/reproduce_cv.md) 和[首轮、B2 复跑说明](docs/historical_runs.md)。开发集归档不含原始请求、823 条早期测试序列或作者权重。首轮和 B2 涉及早期测试集，完整重跑还需要[历史输入清单](docs/historical_runs.md)中的文件。
 
 [研究代码](cost_information/full/) · [五折实验与复核脚本](experiments/) · [按提交查看进度](https://github.com/zilin6/cs282/commits/main/)

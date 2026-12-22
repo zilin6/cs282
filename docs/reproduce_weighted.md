@@ -4,13 +4,14 @@
 
 在仓库根目录运行 `python3 -B experiments/verify_weighted.py`。脚本仅用标准库，从 B9 至 B13 的 11 份折外预测核对 109 组总体比较、跨实验相同方法的动作与代价、各折拟合计数、训练强度、来源等权和去掉 Tencent CBS 评估行的汇总。它不重新训练，也无法从公开汇总独立还原未提供的向量误差。
 
-## 组内完整复跑
+## 从开发集归档完整复跑
 
-使用此前保存的 `development_inputs.npz`，其用途和校验方式见 [B3 说明](reproduce_cv.md)。B12、B13 以及矩阵复核还需要[作者固定版本的 cost_matrix.npy](https://huggingface.co/spaces/hxia7/s4fifo-api/blob/2767c416e2aa6816bc43d28fdb65aa768bbb1110/cost_matrix.npy)。加载前核对 [SHA-256](../references/model.sha256)。不需要重新训练或运行 LightGBM。复跑环境为 Python 3.14、NumPy 2.4.6、SciPy 1.18.1。命令在仓库根目录运行，输出到新的空目录。
+使用仓库根目录的 [development_inputs.npz](../development_inputs.npz)，其用途和校验方式见 [B3 说明](reproduce_cv.md)。B12、B13 以及矩阵复核还需要[作者固定版本的 cost_matrix.npy](https://huggingface.co/spaces/hxia7/s4fifo-api/blob/2767c416e2aa6816bc43d28fdb65aa768bbb1110/cost_matrix.npy)。[准备脚本](../scripts/prepare_inputs.py)下载矩阵并核对 [SHA-256](../references/model.sha256)。若无法访问 Hugging Face，可从能联网的机器[下载原始文件](https://huggingface.co/spaces/hxia7/s4fifo-api/resolve/2767c416e2aa6816bc43d28fdb65aa768bbb1110/cost_matrix.npy)，复制到 `upstream/hf-s4fifo/cost_matrix.npy`，再运行同一脚本进行离线校验。它不会覆盖已有文件。不需要重新训练或运行 LightGBM。复跑环境为 Python 3.14、NumPy 2.4.6、SciPy 1.18.1。命令在仓库根目录运行，输出到新的空目录。
 
 ```bash
 set -e
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -B scripts/prepare_inputs.py
 input=development_inputs.npz
 matrix=upstream/hf-s4fifo/cost_matrix.npy
 out=results/recheck_weighted

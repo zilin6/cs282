@@ -3,4 +3,5 @@
 *.md text eol=lf
 *.csv -text
 *.png binary
+/development_inputs.npz binary
 *.patch -text
